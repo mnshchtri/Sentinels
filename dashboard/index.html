@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sentinels of the Network | IDS Dashboard</title>
+    <meta name="description" content="AI-Driven Intrusion Detection System for Banking Security">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="cyber-grid"></div>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <nav class="sidebar">
+            <div class="logo">
+                <div class="logo-icon"><i class="fas fa-shield-halved"></i></div>
+                <span>SENTINEL</span>
+            </div>
+            <ul class="nav-links">
+                <li class="active" data-view="dashboard"><i class="fas fa-chart-line"></i> Dashboard</li>
+                <li data-view="alerts"><i class="fas fa-triangle-exclamation"></i> Threat Feed</li>
+                <li data-view="network"><i class="fas fa-network-wired"></i> Network Map</li>
+                <li data-view="forensics"><i class="fas fa-magnifying-glass-chart"></i> Forensics</li>
+                <li data-view="settings"><i class="fas fa-sliders"></i> Config</li>
+            </ul>
+            <div class="sidebar-footer">
+                <div class="status-indicator">
+                    <div class="pulse-dot"></div>
+                    <span>ML ENGINE: ACTIVE</span>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="content">
+            <header class="top-bar">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="global-search" placeholder="Search IP, User, or MITRE Technique...">
+                </div>
+                <div class="user-profile">
+                    <div class="notification-bell">
+                        <i class="fas fa-bell"></i>
+                        <span class="badge" id="notif-count">0</span>
+                    </div>
+                    <div class="profile-info">
+                        <img src="https://ui-avatars.com/api/?name=Admin&background=0D8ABC&color=fff" alt="User">
+                        <div class="details">
+                            <span class="name">Defensive Admin</span>
+                            <span class="role">Tier 3 Analyst</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard View -->
+            <section id="dashboard-view" class="view active">
+                <div class="stats-grid">
+                    <div class="stat-card" style="--delay: 0.1s">
+                        <h3>Scanned Packets</h3>
+                        <div class="value" id="packet-count">1.24M</div>
+                        <div class="trend up"><i class="fas fa-caret-up"></i> +12% vs last hr</div>
+                    </div>
+                    <div class="stat-card critical" style="--delay: 0.2s">
+                        <h3>Critical Alerts</h3>
+                        <div class="value" id="alert-count">0</div>
+                        <div class="trend">Live Monitoring</div>
+                    </div>
+                    <div class="stat-card" style="--delay: 0.3s">
+                        <h3>Flow Anomalies</h3>
+                        <div class="value" id="anomaly-count">4</div>
+                        <div class="trend down"><i class="fas fa-caret-down"></i> -5% vs last hr</div>
+                    </div>
+                    <div class="stat-card" style="--delay: 0.4s">
+                        <h3>System Latency</h3>
+                        <div class="value">42ms</div>
+                        <div class="trend">Optimal</div>
+                    </div>
+                </div>
+
+                <div class="main-grid">
+                    <div class="card feed-card">
+                        <div class="card-header">
+                            <h2>Live Threat Stream</h2>
+                            <button class="btn-sm" id="btn-clear-logs">Clear Logs</button>
+                        </div>
+                        <div class="feed-list" id="threat-feed">
+                            <div class="empty-state">System stable. Monitoring SWIFT segment...</div>
+                        </div>
+                    </div>
+
+                    <div class="card map-preview-card">
+                        <div class="card-header">
+                            <h2>Segment Health</h2>
+                        </div>
+                        <div class="segment-list">
+                            <div class="segment-item">
+                                <div class="segment-meta">
+                                    <span>SWIFT Subnet</span>
+                                    <span class="health-val">95%</span>
+                                </div>
+                                <div class="progress-bar"><div class="progress" id="health-swift" style="width: 95%"></div></div>
+                                <span class="status healthy">Healthy</span>
+                            </div>
+                            <div class="segment-item">
+                                <div class="segment-meta">
+                                    <span>ATM Switch</span>
+                                    <span class="health-val">88%</span>
+                                </div>
+                                <div class="progress-bar"><div class="progress" id="health-atm" style="width: 88%"></div></div>
+                                <span class="status healthy">Healthy</span>
+                            </div>
+                            <div class="segment-item">
+                                <div class="segment-meta">
+                                    <span>Core Banking</span>
+                                    <span class="health-val">100%</span>
+                                </div>
+                                <div class="progress-bar"><div class="progress" id="health-core" style="width: 100%"></div></div>
+                                <span class="status healthy">Healthy</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Alerts View -->
+            <section id="alerts-view" class="view">
+                <div class="card full-view-card">
+                    <div class="card-header">
+                        <h2>Advanced Threat Explorer</h2>
+                        <div class="filters">
+                            <select id="filter-severity">
+                                <option value="all">All Severities</option>
+                                <option value="critical">Critical Only</option>
+                                <option value="warning">Warnings</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="table-container">
+                        <table id="alerts-table">
+                            <thead>
+                                <tr>
+                                    <th>Timestamp</th>
+                                    <th>Severity</th>
+                                    <th>Source</th>
+                                    <th>Event</th>
+                                    <th>Technique</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="alerts-table-body">
+                                <!-- Rows injected by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Network Map View -->
+            <section id="network-view" class="view">
+                <div class="card map-container">
+                    <div class="card-header">
+                        <h2>Enterprise Topology</h2>
+                    </div>
+                    <div id="topology-canvas" class="topology-canvas">
+                        <!-- SVG Map -->
+                        <svg width="100%" height="400" viewBox="0 0 800 400">
+                            <defs>
+                                <filter id="glow">
+                                    <feGaussianBlur stdDeviation="2.5" result="coloredBlur"/>
+                                    <feMerge>
+                                        <feMergeNode in="coloredBlur"/>
+                                        <feMergeNode in="SourceGraphic"/>
+                                    </feMerge>
+                                </filter>
+                            </defs>
+                            <g class="nodes">
+                                <circle cx="400" cy="50" r="10" class="node core" filter="url(#glow)"/>
+                                <text x="415" y="55" fill="white" font-size="12">Core Switch</text>
+                                
+                                <line x1="400" y1="50" x2="200" y2="150" stroke="#8b949e" stroke-width="1"/>
+                                <line x1="400" y1="50" x2="400" y2="150" stroke="#8b949e" stroke-width="1"/>
+                                <line x1="400" y1="50" x2="600" y2="150" stroke="#8b949e" stroke-width="1"/>
+
+                                <circle cx="200" cy="150" r="8" class="node swift" filter="url(#glow)"/>
+                                <text x="140" y="180" fill="white" font-size="10">SWIFT Subnet</text>
+
+                                <circle cx="400" cy="150" r="8" class="node atm" filter="url(#glow)"/>
+                                <text x="375" y="180" fill="white" font-size="10">ATM Switch</text>
+
+                                <circle cx="600" cy="150" r="8" class="node db" filter="url(#glow)"/>
+                                <text x="580" y="180" fill="white" font-size="10">Core DB</text>
+                            </g>
+                        </svg>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Settings View -->
+            <section id="settings-view" class="view">
+                <div class="settings-grid">
+                    <div class="card">
+                        <h2>Agent Configuration</h2>
+                        <div class="setting-item">
+                            <span>ML Sensitivity</span>
+                            <input type="range" min="1" max="100" value="85" id="ml-range">
+                            <span id="ml-val">85%</span>
+                        </div>
+                        <div class="setting-item">
+                            <span>Auto-Isolation</span>
+                            <label class="switch">
+                                <input type="checkbox" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Incident Modal -->
+    <div id="incident-modal" class="modal">
+        <div class="modal-content">
+            <header>
+                <h2><i class="fas fa-skull-crossbones"></i> CRITICAL INCIDENT</h2>
+                <button class="close-modal">&times;</button>
+            </header>
+            <div class="modal-body">
+                <div class="incident-header">
+                    <div class="severity-badge critical">Critical</div>
+                    <div class="incident-id">ID: INC-20260427-0318</div>
+                </div>
+                <p id="modal-narrative"></p>
+                <div class="mitre-tags" id="modal-mitre"></div>
+                <div class="forensic-data">
+                    <h3>Source Asset: <span id="modal-source" class="primary-text"></span></h3>
+                    <div class="code-block" id="modal-details"></div>
+                </div>
+            </div>
+            <footer>
+                <button class="btn secondary" id="btn-acknowledge">Acknowledge</button>
+                <button class="btn primary" id="btn-isolate">ISOLATE ENDPOINT</button>
+            </footer>
+        </div>
+    </div>
+
+    <script src="js/dashboard.js"></script>
+</body>
+</html>
